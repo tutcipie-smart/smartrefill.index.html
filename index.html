@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cek Galon - Smart Refill</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      background-color: #f3f3f3;
+      text-align: center;
+    }
+    .status-box {
+      padding: 30px;
+      margin: 20px auto;
+      border-radius: 10px;
+      color: white;
+      font-size: 1.5em;
+      font-weight: bold;
+      width: 80%;
+      display: none;
+    }
+    .status-hijau { background-color: #28a745; }
+    .status-kuning { background-color: #ffc107; color: #333; }
+    .status-merah { background-color: #dc3545; }
+
+    button {
+      padding: 15px 25px;
+      margin: 10px;
+      font-size: 1em;
+      cursor: pointer;
+    }
+
+    #riwayat {
+      margin-top: 30px;
+      text-align: left;
+    }
+
+    .riwayat-item {
+      background: #fff;
+      margin: 10px 0;
+      padding: 15px;
+      border-radius: 5px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Cek Galon</h1>
+
+  <div id="status" class="status-box"></div>
+
+  <button onclick="scanQR()">Cek Galon Baru</button>
+
+  <div id="riwayat">
+    <h3>Riwayat Pengecekan Galon</h3>
+    <div id="riwayat-list"></div>
+  </div>
+
+  <script>
+    // Simulasi database QR
+    const qrDatabase = {
+      "QR123": "hijau",
+      "QR456": "kuning",
+      "QR789": "merah"
+    };
+
+    function scanQR() {
+      const kode = prompt("Scan atau masukkan kode QR Galon:");
+      if (!kode) return;
+
+      const hasil = qrDatabase[kode.trim()];
+      tampilkanStatus(hasil, kode);
+      simpanRiwayat(kode, hasil);
+    }
+
+    function tampilkanStatus(status, kode) {
+      const statusBox = document.getElementById("status");
+      statusBox.style.display = "block";
+      statusBox.className = "status-box";
+
+      if (status === "hijau") {
+        statusBox.classList.add("status-hijau");
+        statusBox.innerText = `QR ${kode}: ✅ AMAN ISI ULANG`;
+      } else if (status === "kuning") {
+        statusBox.classList.add("status-kuning");
+        statusBox.innerText = `QR ${kode}: ⚠️ PERLU DICUCI KEMBALI`;
+      } else if (status === "merah") {
+        statusBox.classList.add("status-merah");
+        statusBox.innerText = `QR ${kode}: ❌ SUDAH TIDAK BISA DIPAKAI`;
+      } else {
+        statusBox.style.display = "none";
+        alert("QR tidak dikenali.");
+      }
+    }
+
+    function simpanRiwayat(kode, status) {
+      if (!status) return;
+      const riwayatList = document.getElementById("riwayat-list");
+      const div = document.createElement("div");
+      div.className = "riwayat-item";
+      div.innerText = `Kode: ${kode} - Status: ${status.toUpperCase()} - ${new Date().toLocaleString()}`;
+      riwayatList.prepend(div);
+    }
+  </script>
+</body>
+</html>
